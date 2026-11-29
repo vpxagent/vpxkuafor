@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maçko Berber & Kuaför — Kusursuz Kesim, Her Seferinde</title>
+  <meta name="description" content="Maçko Berber & Kuaför. Randevu al, çalışanını seç, saatini belirle — tümü 2 dakikada. Saç, sakal, bakım. Kadıköy / İstanbul." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23110d08'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='bold' fill='%23ecca85' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="pole" style="position:absolute;top:0;left:0"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <span class="eyebrow">Kadıköy'ün usta elleri · 2014'ten beri</span>
+          <h1 class="hero__title h-display">
+            <span class="line"><span>Kusursuz</span></span>
+            <span class="line"><span class="accent">Kesim,</span></span>
+            <span class="line"><span>Her Seferinde</span></span>
+          </h1>
+          <p class="lead">Randevu al, çalışanını seç, saatini belirle — tümü 2 dakikada.
+            Talebini gönder, onayını al, koltuğa rahat otur.</p>
+          <div class="hero__cta">
+            <a class="btn btn--lg" href="randevu.html">Şimdi Randevu Al</a>
+            <a class="btn btn--ghost btn--lg" href="#hizmetler">Hizmetleri Gör</a>
+          </div>
+          <div class="hero__stats">
+            <div class="hero__stat"><b>11<span style="font-size:1.4rem">+</span></b><span>Yıllık Tecrübe</span></div>
+            <div class="hero__stat"><b>24K</b><span>Mutlu Müşteri</span></div>
+            <div class="hero__stat"><b>4.9<span style="font-size:1.2rem">★</span></b><span>Google Puanı</span></div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="hero__rotate" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <defs><path id="circlePath" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" /></defs>
+              <text fill="var(--brass)" font-size="9.5" letter-spacing="2.4" font-family="Anton">
+                <textPath href="#circlePath">MAÇKO · BERBER · KUAFÖR · RANDEVU · </textPath>
+              </text>
+            </svg>
+            <span class="pin">
+              <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="6" cy="6" r="3" stroke="var(--brass-bright)" stroke-width="1.6" fill="none"/><circle cx="6" cy="18" r="3" stroke="var(--brass-bright)" stroke-width="1.6" fill="none"/><line x1="20" y1="4" x2="8" y2="16" stroke="var(--brass-bright)" stroke-width="1.6"/><line x1="14" y1="14" x2="20" y2="20" stroke="var(--brass-bright)" stroke-width="1.6"/></svg>
+            </span>
+          </div>
+          <div class="hero__frame">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=70"
+                 alt="Maçko'da çalışan bir berber ustası" loading="eager" />
+          </div>
+          <div class="hero__badge">
+            <span class="av"><i>K</i><i>O</i><i>S</i></span>
+            <span><strong>Bugün 6 randevu</strong><small>onaylandı · canlı</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee">
+        <span>Saç Kesimi</span><span>Sakal Tıraşı</span><span>Sıcak Havlu</span><span>Ustura</span>
+        <span>Saç Boyası</span><span>Cilt Bakımı</span><span>Çocuk Kesimi</span><span>Fön</span>
+        <span>Saç Kesimi</span><span>Sakal Tıraşı</span><span>Sıcak Havlu</span><span>Ustura</span>
+        <span>Saç Boyası</span><span>Cilt Bakımı</span><span>Çocuk Kesimi</span><span>Fön</span>
+      </div>
+    </div>
+
+    <!-- SERVICES CAROUSEL -->
+    <section class="section" id="hizmetler">
+      <div class="wrap">
+        <div class="svc-head reveal">
+          <div>
+            <span class="sec-no">01</span>
+            <h2 class="h-sec" style="margin-top:.6rem">Hizmet <em>menümüz</em></h2>
+            <p class="lead" style="margin-top:.8rem">Her biri özenle uygulanan, fiyatı ve süresi şeffaf hizmetler. Seçimini yap, randevuna ekle.</p>
+          </div>
+          <div class="carousel__nav">
+            <button id="svcPrev" aria-label="Önceki"></button>
+            <button id="svcNext" aria-label="Sonraki"></button>
+          </div>
+        </div>
+        <div class="carousel reveal" data-delay="1">
+          <div class="carousel__track" id="svcTrack"><!-- JS ile dolar --></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="galeri" style="padding-top:0">
+      <div class="wrap">
+        <div class="svc-head reveal">
+          <div>
+            <span class="sec-no">02</span>
+            <h2 class="h-sec" style="margin-top:.6rem">Stüdyodan <em>kareler</em></h2>
+            <p class="lead" style="margin-top:.8rem">İşimizden gurur duyuyoruz. Birkaç dokunuşumuz aşağıda.</p>
+          </div>
+        </div>
+        <div class="gallery reveal" data-delay="1">
+          <figure class="g-tall">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=70" alt="Saç kesimi sırasında">
+            <figcaption>Klasik fade</figcaption>
+          </figure>
+          <figure class="g-wide">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=70" alt="Berber dükkanı iç mekan">
+            <figcaption>Stüdyomuz</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=600&q=70" alt="Sakal şekillendirme">
+            <figcaption>Sakal mimarisi</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=70" alt="Berber ekipmanları">
+            <figcaption>Ustanın aletleri</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=70" alt="Berber koltuğu">
+            <figcaption>Vintage koltuk</figcaption>
+          </figure>
+          <figure class="g-wide">
+            <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=70" alt="Saç şekillendirme detayı">
+            <figcaption>Son rötuşlar</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section" id="konum" style="padding-top:0">
+      <div class="wrap">
+        <div class="svc-head reveal">
+          <div>
+            <span class="sec-no">03</span>
+            <h2 class="h-sec" style="margin-top:.6rem">Bizi <em>ziyaret et</em></h2>
+          </div>
+        </div>
+        <div class="loc reveal" data-delay="1">
+          <div class="loc__info card" style="padding:2rem">
+            <div class="loc__row">
+              <span class="ic" id="icPin"></span>
+              <div><h4>Adres</h4><p id="locAddress"></p></div>
+            </div>
+            <div class="loc__row">
+              <span class="ic" id="icPhone"></span>
+              <div><h4>Telefon</h4><p><a id="locPhone" href="#"></a></p></div>
+            </div>
+            <div class="loc__row">
+              <span class="ic" id="icClock"></span>
+              <div style="flex:1">
+                <h4>Çalışma Saatleri</h4>
+                <div class="loc__hours" id="locHours"></div>
+              </div>
+            </div>
+            <a class="btn btn--block" href="randevu.html" style="margin-top:.4rem">Randevu Oluştur</a>
+          </div>
+          <div class="loc__map">
+            <iframe title="Harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Bağdat%20Caddesi%20Kadıköy%20İstanbul&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <section class="section center" style="padding-top:0">
+      <div class="wrap">
+        <div class="card reveal" style="padding:clamp(2.5rem,6vw,4.5rem);position:relative;overflow:hidden">
+          <div class="pole" style="position:absolute;top:0;left:0"></div>
+          <span class="eyebrow solo" style="justify-content:center">Sıra beklemeye son</span>
+          <h2 class="h-display" style="font-size:clamp(2.2rem,5vw,4rem);margin:1rem 0">Koltuğun <em>hazır.</em></h2>
+          <p class="lead" style="margin:0 auto 1.8rem">2 dakikada randevunu oluştur, onayını anında gör.</p>
+          <a class="btn btn--lg" href="randevu.html">Şimdi Randevu Al</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

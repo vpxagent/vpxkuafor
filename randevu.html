@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Randevu Al — Maçko Berber & Kuaför</title>
+  <meta name="description" content="4 adımda randevunu oluştur: hizmet seç, çalışanını belirle, tarih & saat seç, onayla." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23110d08'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='bold' fill='%23ecca85' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <main>
+    <header class="page-head">
+      <div class="wrap">
+        <nav class="breadcrumb"><a href="index.html">Ana Sayfa</a> / <span>Randevu</span></nav>
+        <h1 class="h-sec">Randevu <em>oluştur</em></h1>
+        <p class="lead">Talebini gönder, onay bekle, rahat kal. Tüm adımlar ortalama 2 dakika sürer.</p>
+      </div>
+    </header>
+
+    <section class="booking">
+      <div class="wrap">
+        <!-- adım göstergesi -->
+        <div class="steps" id="steps">
+          <div class="steps__item" data-step="1"><span class="steps__no">1</span><span class="steps__label"><small>Adım 1</small><b>Hizmet</b></span></div>
+          <div class="steps__item" data-step="2"><span class="steps__no">2</span><span class="steps__label"><small>Adım 2</small><b>Çalışan</b></span></div>
+          <div class="steps__item" data-step="3"><span class="steps__no">3</span><span class="steps__label"><small>Adım 3</small><b>Tarih & Saat</b></span></div>
+          <div class="steps__item" data-step="4"><span class="steps__no">4</span><span class="steps__label"><small>Adım 4</small><b>Onay</b></span></div>
+        </div>
+
+        <div class="booking__grid" id="bookingGrid">
+          <div>
+            <!-- ADIM 1: Hizmet -->
+            <div class="step-panel" data-panel="1">
+              <h2>Hangi hizmetleri istersin?</h2>
+              <p class="lead">Birden fazla seçebilirsin — süreler ve fiyatlar toplanır.</p>
+              <div class="opt-grid opt-grid--svc" id="svcOpts"></div>
+            </div>
+
+            <!-- ADIM 2: Çalışan -->
+            <div class="step-panel" data-panel="2">
+              <h2>Çalışanını seç</h2>
+              <p class="lead">Favori ustanı seç ya da “Farketmez” de, en uygun ustayı biz atayalım.</p>
+              <div class="opt-grid opt-grid--staff" id="staffOpts"></div>
+            </div>
+
+            <!-- ADIM 3: Tarih & Saat -->
+            <div class="step-panel" data-panel="3">
+              <h2>Tarih & saat</h2>
+              <p class="lead">Önce gün seç, ardından müsait saatlerden birini.</p>
+              <div class="date-row" id="dateRow"></div>
+              <div id="slotWrap"></div>
+            </div>
+
+            <!-- ADIM 4: Bilgiler & Onay -->
+            <div class="step-panel" data-panel="4">
+              <h2>Bilgilerin & onay</h2>
+              <p class="lead">İletişim bilgilerini bırak, talebini gönderelim.</p>
+              <div class="form-grid" style="margin-bottom:1.6rem">
+                <div class="two">
+                  <div class="field"><label for="cName">Ad Soyad</label><input class="input" id="cName" placeholder="Örn. Kerem Yıldız" autocomplete="name" /></div>
+                  <div class="field"><label for="cPhone">Telefon</label><input class="input" id="cPhone" placeholder="05XX XXX XX XX" inputmode="tel" autocomplete="tel" /></div>
+                </div>
+                <div class="field"><label for="cNote">Not (opsiyonel)</label><textarea class="textarea" id="cNote" placeholder="Özel bir isteğin var mı?"></textarea></div>
+              </div>
+              <div class="review" id="review"></div>
+            </div>
+
+            <!-- BAŞARI EKRANI -->
+            <div class="step-panel" data-panel="done">
+              <div class="done-screen" id="doneScreen"></div>
+            </div>
+
+            <div class="wizard-actions" id="wizardActions">
+              <button class="btn btn--ghost" id="btnPrev">Geri</button>
+              <button class="btn" id="btnNext">Devam</button>
+            </div>
+          </div>
+
+          <!-- ÖZET -->
+          <aside class="summary card" id="summary"></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/booking.js"></script>
+</body>
+</html>
