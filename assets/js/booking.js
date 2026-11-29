@@ -276,6 +276,7 @@
      GÖNDERME
      ===================================================================== */
   function submit() {
+    if (UI.demoBlocked(Store.MSG_BOOKING)) return;
     var res = Store.createAppointment({
       serviceIds: state.serviceIds,
       staffId: state.staffId,

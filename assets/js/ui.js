@@ -46,7 +46,7 @@
   /* ----------  Toast bildirimleri  ---------- */
   function toastHost() {
     var h = document.querySelector('.toast-host');
-    if (!h) { h = document.createElement('div'); h.className = 'toast-host'; document.body.appendChild(h); }
+    if (!h) { h = document.createElement('div'); h.className = 'toast-host'; h.setAttribute('role', 'status'); h.setAttribute('aria-live', 'polite'); document.body.appendChild(h); }
     return h;
   }
   function toast(msg, type, title) {
@@ -58,6 +58,13 @@
       el.classList.add('is-out');
       el.addEventListener('animationend', function () { el.remove(); });
     }, 3800);
+  }
+
+  // Demo kilidi uyarısı: kilit açıksa true döner (çağıran işlemi durdurmalı)
+  function demoBlocked(msg) {
+    if (!window.Store || !window.Store.DEMO_LOCK) return false;
+    toast(msg || window.Store.MSG_CHANGE, 'error', 'Demo sürümü');
+    return true;
   }
 
   /* ----------  Navigasyon (sticky + mobil menü + aktif link)  ---------- */
@@ -199,7 +206,7 @@
   }
 
   window.UI = {
-    icon: icon, toast: toast, modal: modal,
+    icon: icon, toast: toast, modal: modal, demoBlocked: demoBlocked,
     mountNav: mountNav, mountWhatsApp: mountWhatsApp, mountFooter: mountFooter,
     initReveal: initReveal, esc: esc, money: money, qs: qs, statusLabel: statusLabel
   };

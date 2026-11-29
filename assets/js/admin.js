@@ -194,6 +194,7 @@
     body.querySelectorAll('[data-act]').forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.dataset.id, act = b.dataset.act;
+        if (UI.demoBlocked()) return;
         if (act === 'approve') { Store.setStatus(id, 'confirmed'); UI.toast('Randevu onaylandı.', 'success'); }
         else if (act === 'reject') { Store.setStatus(id, 'cancelled'); UI.toast('Randevu iptal edildi.', 'success'); }
         else if (act === 'done') { Store.setStatus(id, 'done'); UI.toast('Randevu tamamlandı olarak işaretlendi.', 'success'); }
@@ -231,6 +232,7 @@
     });
     body.querySelectorAll('[data-act="delSvc"]').forEach(function (b) {
       b.addEventListener('click', function () {
+        if (UI.demoBlocked()) return;
         confirmModal('Hizmeti sil', 'Bu hizmet silinecek ve çalışan uzmanlıklarından çıkarılacak.', function () {
           Store.deleteService(b.dataset.id); UI.toast('Hizmet silindi.', 'success'); renderPanel();
         });
@@ -269,6 +271,7 @@
     m.host.querySelector('#svcCancel').addEventListener('click', m.close);
     m.host.querySelector('#svcSave').addEventListener('click', function () {
       var name = m.host.querySelector('#fName').value.trim();
+      if (UI.demoBlocked()) return;
       if (name.length < 2) { UI.toast('Hizmet adı gerekli.', 'error'); return; }
       Store.saveService({
         id: svc.id, name: name,
@@ -312,6 +315,7 @@
     });
     body.querySelectorAll('[data-act="delStaff"]').forEach(function (b) {
       b.addEventListener('click', function () {
+        if (UI.demoBlocked()) return;
         confirmModal('Çalışanı sil', 'Bu çalışan silinecek. Mevcut randevuları etkilenmez.', function () {
           Store.deleteStaff(b.dataset.id); UI.toast('Çalışan silindi.', 'success'); renderPanel();
         });
@@ -361,6 +365,7 @@
     m.host.querySelector('#stCancel').addEventListener('click', m.close);
     m.host.querySelector('#stSave').addEventListener('click', function () {
       var name = m.host.querySelector('#sName').value.trim();
+      if (UI.demoBlocked()) return;
       if (name.length < 2) { UI.toast('Çalışan adı gerekli.', 'error'); return; }
       var specs = [].map.call(m.host.querySelectorAll('#specPick .day-toggle.on'), function (x) { return x.dataset.id; });
       var days = [].map.call(m.host.querySelectorAll('#dayPick .day-toggle.on'), function (x) { return +x.dataset.d; });
@@ -441,6 +446,7 @@
     });
 
     document.getElementById('saveSettings').addEventListener('click', function () {
+      if (UI.demoBlocked()) return;
       Store.saveSettings({
         salonName: val('setName'), tagline: val('setTag'), address: val('setAddr'),
         phone: val('setPhone'), whatsapp: val('setWa').replace(/[^\d]/g, ''),
@@ -451,6 +457,7 @@
 
     document.getElementById('passForm').addEventListener('submit', function (e) {
       e.preventDefault();
+      if (UI.demoBlocked()) return;
       var cur = document.getElementById('curPass').value, n1 = document.getElementById('nextPass').value, n2 = document.getElementById('nextPass2').value;
       if (n1 !== n2) { UI.toast('Yeni şifreler birbiriyle aynı değil.', 'error'); return; }
       var res = Store.changeAdminPassword(cur, n1);
@@ -464,6 +471,7 @@
     });
 
     document.getElementById('saveHours').addEventListener('click', function () {
+      if (UI.demoBlocked()) return;
       var newHours = { slotStep: +val('setStep'), days: {} };
       body.querySelectorAll('.hours-row').forEach(function (row) {
         var d = +row.dataset.d;
@@ -476,6 +484,7 @@
     });
 
     document.getElementById('resetData').addEventListener('click', function () {
+      if (UI.demoBlocked()) return;
       confirmModal('Verileri sıfırla', 'TÜM randevular, hizmetler, çalışanlar ve ayarlar silinip varsayılan ayarlara dönülecek' +
         (Store.isDemoMode() ? ' (demo modu açık: örnek randevular yüklenecek)' : '') + '. Emin misin?', function () {
         Store.resetAll(); Store.ensureDemo(); UI.toast('Veriler sıfırlandı.', 'success'); renderPanel();

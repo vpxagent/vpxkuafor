@@ -7,6 +7,14 @@
 
   var KEY = 'macko_db_v1';
 
+  /* ----------  DEMO KİLİDİ  ----------
+     true iken tüm YAZMA işlemleri (randevu, hizmet, çalışan, ayar, saat, şifre, sıfırlama)
+     reddedilir; veri değişmez. Gezinme ve okuma serbesttir. Gerçek işletmeye uyarlarken false yap. */
+  var DEMO_LOCK = true;
+  var MSG_BOOKING = 'Bu bir demo sitedir, randevu oluşturulamaz.';
+  var MSG_CHANGE = 'Demo sürümünde değişiklik yapılamaz.';
+  function lockRes(msg) { return { ok: false, locked: true, error: msg || MSG_CHANGE }; }
+
   /* ----------  Varsayılan (seed) veri  ---------- */
   function seed() {
     return {
@@ -84,7 +92,10 @@
     }
   }
   function write(db) { localStorage.setItem(KEY, JSON.stringify(db)); return db; }
-  function update(fn) { var db = read(); fn(db); write(db); return db; }
+  function update(fn) { if (DEMO_LOCK) return read(); var db = read(); fn(db); write(db); return db; }
+
+  // Yalnızca ilk yükleme örnek verisi (seed) için: kilidi atlar
+  function seedUpdate(fn) { var db = read(); fn(db); write(db); return db; }
 
   function uid(prefix) {
     return (prefix || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -202,6 +213,7 @@
   /* ----------  Randevu CRUD  ---------- */
   function createAppointment(payload) {
     // payload: { serviceIds, staffId, date, time, customerName, phone, note }
+    if (DEMO_LOCK) return lockRes(MSG_BOOKING);
     if (!isValidPhone(payload.phone)) return { ok: false, error: 'Geçerli bir cep telefonu numarası gir.' };
     var staffId = resolveStaffForSlot(payload.serviceIds, payload.staffId, payload.date, payload.time);
     if (!staffId) return { ok: false, error: 'Seçilen saat artık müsait değil. Lütfen başka bir saat seç.' };
@@ -246,12 +258,14 @@
     return list;
   }
   function setStatus(id, status) {
+    if (DEMO_LOCK) return lockRes();
     return update(function (db) {
       var a = db.appointments.find(function (x) { return x.id === id; });
       if (a) a.status = status;
     });
   }
   function deleteAppointment(id) {
+    if (DEMO_LOCK) return lockRes();
     return update(function (db) {
       db.appointments = db.appointments.filter(function (a) { return a.id !== id; });
     });
@@ -259,6 +273,7 @@
 
   /* ----------  Hizmet yönetimi (admin)  ---------- */
   function saveService(svc) {
+    if (DEMO_LOCK) return lockRes();
     return update(function (db) {
       if (svc.id) {
         var i = db.services.findIndex(function (s) { return s.id === svc.id; });
@@ -271,6 +286,7 @@
     });
   }
   function deleteService(id) {
+    if (DEMO_LOCK) return lockRes();
     return update(function (db) {
       db.services = db.services.filter(function (s) { return s.id !== id; });
       db.staff.forEach(function (st) { st.specialties = st.specialties.filter(function (x) { return x !== id; }); });
@@ -279,6 +295,7 @@
 
   /* ----------  Çalışan yönetimi (admin)  ---------- */
   function saveStaff(st) {
+    if (DEMO_LOCK) return lockRes();
     return update(function (db) {
       if (st.id && db.staff.some(function (x) { return x.id === st.id; })) {
         var i = db.staff.findIndex(function (x) { return x.id === st.id; });
@@ -290,16 +307,18 @@
     });
   }
   function deleteStaff(id) {
+    if (DEMO_LOCK) return lockRes();
     return update(function (db) { db.staff = db.staff.filter(function (s) { return s.id !== id; }); });
   }
 
   /* ----------  Ayarlar & saatler  ---------- */
-  function saveSettings(patch) { return update(function (db) { db.settings = Object.assign({}, db.settings, patch); }); }
-  function saveHours(hours) { return update(function (db) { db.hours = hours; }); }
+  function saveSettings(patch) { if (DEMO_LOCK) return lockRes(); return update(function (db) { db.settings = Object.assign({}, db.settings, patch); }); }
+  function saveHours(hours) { if (DEMO_LOCK) return lockRes(); return update(function (db) { db.hours = hours; }); }
 
   /* ----------  Oturum (telefonla basit giriş)  ---------- */
-  function login(phone) { var p = normalizePhone(phone); update(function (db) { db.session.phone = p; }); return p; }
-  function logout() { update(function (db) { db.session.phone = null; }); }
+  // Oturum yalnızca telefonu tutar, randevu verisine dokunmaz: demo kilidinden muaf
+  function login(phone) { var p = normalizePhone(phone); seedUpdate(function (db) { db.session.phone = p; }); return p; }
+  function logout() { seedUpdate(function (db) { db.session.phone = null; }); }
   function currentPhone() { return read().session.phone; }
 
   // Tek kanonik biçim: 05XXXXXXXXX. '+90 532…', '0532…', '532…' aynı numaraya iner.
@@ -350,6 +369,7 @@
   }
 
   function removeDemo() {
+    if (DEMO_LOCK) return ;
     var db = read();
     if (!db.appointments.some(isDemoAppt)) return;
     update(function (d) {
@@ -395,7 +415,7 @@
       { serviceIds: ['sv_sac'],          staffId: 'st_deniz', date: p1, time: '15:30', name: 'Zeynep Koç',    phone: '05000000009', status: 'done' },
       { serviceIds: ['sv_sakal'],        staffId: 'st_baris', date: p2, time: '11:30', name: 'Emre Polat',    phone: '05000000010', status: 'cancelled' }
     ];
-    update(function (d) {
+    seedUpdate(function (d) {
       demo.forEach(function (x) {
         d.appointments.push({
           id: uid('ap'), code: genCode(d.appointments),
@@ -411,7 +431,7 @@
   }
 
   // Panel şifresi ayrı anahtarda tutulduğu için sıfırlamada korunur
-  function resetAll() { localStorage.removeItem(KEY); return read(); }
+  function resetAll() { if (DEMO_LOCK) return lockRes(); localStorage.removeItem(KEY); return read(); }
 
   /* ----------  Admin şifresi  ----------
      Düz metin saklanmaz: rastgele salt + 10.000 tur SHA-256 ile hash'lenir.
@@ -469,6 +489,7 @@
   function readAuth() { try { return JSON.parse(localStorage.getItem(AUTH_KEY)) || {}; } catch (e) { return {}; } }
   function writeAuth(a) { localStorage.setItem(AUTH_KEY, JSON.stringify(a)); }
   function storeAdminHash(pw) {
+    if (DEMO_LOCK) return ;
     var salt = randomSalt();
     writeAuth({ salt: salt, hash: derive(pw, salt), fails: 0, lockUntil: 0 });
   }
@@ -493,6 +514,7 @@
 
   // İlk kurulum: yalnızca henüz şifre yoksa çalışır
   function createAdminPassword(pw) {
+    if (DEMO_LOCK) return lockRes();
     if (hasAdminPassword()) return { ok: false, error: 'Panel şifresi zaten oluşturulmuş.' };
     var err = passwordProblem(pw);
     if (err) return { ok: false, error: err };
@@ -523,6 +545,7 @@
   }
 
   function changeAdminPassword(current, next) {
+    if (DEMO_LOCK) return lockRes();
     if (isDemoMode()) return { ok: false, error: 'Demo modunda panel şifresi değiştirilemez.' };
     var chk = checkAdminPassword(current);
     if (!chk.ok) return { ok: false, error: chk.locked ? chk.error : 'Mevcut şifre hatalı.' };
@@ -536,6 +559,7 @@
   /* ----------  Public API  ---------- */
   window.Store = {
     // sabitler
+    DEMO_LOCK: DEMO_LOCK, MSG_BOOKING: MSG_BOOKING, MSG_CHANGE: MSG_CHANGE,
     DAYS_TR: DAYS_TR, DAYS_TR_LONG: DAYS_TR_LONG, MONTHS_TR: MONTHS_TR,
     // tarih yardımcıları
     isoDate: isoDate, parseISO: parseISO, fmtDateLong: fmtDateLong, toHHMM: toHHMM, toMin: toMin,

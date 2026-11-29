@@ -121,6 +121,7 @@
   function bindApptActions() {
     root.querySelectorAll('[data-cancel]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        if (UI.demoBlocked()) return;
         var id = btn.dataset.cancel;
         var m = UI.modal(
           '<h3>Randevuyu iptal et</h3>' +
@@ -131,6 +132,7 @@
           '</div>');
         m.host.querySelector('#mCancelNo').addEventListener('click', m.close);
         m.host.querySelector('#mCancelYes').addEventListener('click', function () {
+          if (UI.demoBlocked()) { m.close(); return; }
           Store.setStatus(id, 'cancelled'); m.close();
           UI.toast('Randevu iptal edildi.', 'success'); render();
         });
