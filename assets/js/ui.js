@@ -176,6 +176,19 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (e) { io.observe(e); });
+    // Sekme/filtre değişince yeniden çizilen içerik de görünür olsun
+    if ('MutationObserver' in window && !initReveal.mo) {
+      initReveal.mo = new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          m.addedNodes.forEach(function (n) {
+            if (n.nodeType !== 1) return;
+            if (n.classList.contains('reveal') && !n.classList.contains('is-in')) io.observe(n);
+            n.querySelectorAll('.reveal:not(.is-in)').forEach(function (e) { io.observe(e); });
+          });
+        });
+      });
+      initReveal.mo.observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   /* ----------  Modal yardımcısı  ---------- */
