@@ -89,7 +89,7 @@
     var anyCard = '<button type="button" class="opt opt--staff' + (state.staffId === 'any' ? ' is-sel' : '') + '" data-id="any">' +
       '<span class="opt__check">' + UI.icon('check', 14) + '</span>' +
       '<span class="ava">' + UI.icon('sparkle', 26) + '</span>' +
-      '<h4>Farketmez</h4><p>En uygun ustayı biz atayalım</p></button>';
+      '<h4>Fark etmez</h4><p>En uygun ustayı biz atayalım</p></button>';
 
     var cards = pool.map(function (st) {
       var sel = state.staffId === st.id;
@@ -101,7 +101,7 @@
 
     grid.innerHTML = anyCard + cards;
     if (!pool.length) {
-      grid.innerHTML = anyCard + '<p class="slots-empty" style="grid-column:1/-1">Seçtiğin hizmet kombinasyonunu tek ustada birleştiremiyoruz; “Farketmez” ile devam edebilirsin.</p>';
+      grid.innerHTML = anyCard + '<p class="slots-empty" style="grid-column:1/-1">Seçtiğin hizmet kombinasyonunu tek ustada birleştiremiyoruz; “Fark etmez” ile devam edebilirsin.</p>';
     }
     grid.querySelectorAll('.opt').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -173,7 +173,7 @@
      ===================================================================== */
   function renderReview() {
     var box = document.getElementById('review');
-    var staffName = state.staffId === 'any' ? 'Farketmez (otomatik atanır)' : (Store.getStaffById(state.staffId) || {}).name;
+    var staffName = state.staffId === 'any' ? 'Fark etmez (otomatik atanır)' : (Store.getStaffById(state.staffId) || {}).name;
     var rows = [
       ['Tarih', state.date ? Store.fmtDateLong(state.date) : '—'],
       ['Saat', state.time || '—'],
@@ -191,7 +191,7 @@
      ===================================================================== */
   function renderSummary() {
     var svc = state.serviceIds.map(function (id) { return Store.getService(id); });
-    var staffName = state.staffId === 'any' ? 'Farketmez' : (Store.getStaffById(state.staffId) || {}).name || '—';
+    var staffName = state.staffId === 'any' ? 'Fark etmez' : (Store.getStaffById(state.staffId) || {}).name || '—';
     var dur = Store.totalDuration(state.serviceIds), price = Store.totalPrice(state.serviceIds);
 
     var svcHtml = svc.length
